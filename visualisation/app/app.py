@@ -100,7 +100,7 @@ def afficher_kpi(monthly_overview):
         value=f"{duree_moyenne_casual:.1f} min"
     )
 
-    # KPI 4 : Répartition des trajets occasionnels par véhicule
+        # KPI 4 : Répartition des trajets occasionnels par véhicule
     repartition_vehicules = (
         casual_data.groupby("rideable_type")["total_trips"].sum()
     )
@@ -109,8 +109,31 @@ def afficher_kpi(monthly_overview):
 
     st.subheader("Répartition des trajets occasionnels par véhicule")
 
-    for vehicule, pourcentage in part_vehicules.items():
-        st.write(f"{vehicule} : {pourcentage:.1f} %")
+    # Ordre et libellés d'affichage
+    ordre_vehicules = [
+        ("classic_bike", "🚲 Vélo classique"),
+        ("electric_bike", "⚡ Vélo électrique"),
+        ("electric_scooter", "🛴 Scooter électrique"),
+    ]
+
+    colonnes = st.columns(3)
+
+    for colonne, (vehicule, label) in zip(colonnes, ordre_vehicules):
+        pourcentage = part_vehicules.get(vehicule, 0)
+        nombre_trajets = repartition_vehicules.get(vehicule, 0)
+
+        with colonne:
+            st.metric(
+                label=label,
+                value=f"{pourcentage:.1f} %",
+                help="Part du total des trajets occasionnels"
+            )
+
+            st.progress(min(int(round(pourcentage)), 100))
+
+            st.caption(
+                f"{nombre_trajets:,.0f} trajets".replace(",", " ")
+            )
 
 
 # --------------------------------------------------
@@ -601,25 +624,20 @@ try:
         "pour les déplacements réguliers."
     )
 
-    st.markdown("### Perspectives et suivi des performances")
+    st.markdown("### Réponse à la question décisionnelle")
 
     st.write(
-        "La diminution de 7,1 % du volume annuel de trajets occasionnels "
-        "entre 2024 et 2025 montre que Divvy doit continuer à surveiller "
-        "l'évolution de sa fréquentation et adapter ses actions marketing. "
-        "Les différences observées entre les stations soulignent également "
-        "la nécessité de ne pas appliquer une stratégie uniforme à "
-        "l'ensemble du réseau."
-    )
-
-    st.write(
-        "Pour mesurer l'efficacité des campagnes, Divvy pourrait suivre "
-        "l'évolution du nombre de nouveaux abonnements dans les stations "
-        "ciblées, comparer les résultats avant et après les opérations "
-        "marketing et analyser les périodes générant les meilleures "
-        "performances. Ces indicateurs permettraient d'ajuster "
-        "progressivement les actions et de concentrer les ressources "
-        "sur les dispositifs les plus efficaces."
+        "Ainsi, pour répondre à notre problématique visant à identifier "
+        "où et quand concentrer les campagnes de conversion des utilisateurs "
+        "occasionnels en abonnés, Divvy devrait prioritairement cibler "
+        "Streeter Dr & Grand Ave et DuSable Lake Shore Dr & Monroe St, "
+        "ainsi que des stations touristiques comme Shedd Aquarium et Navy Pier, "
+        "où la proportion d'utilisateurs occasionnels est particulièrement élevée. "
+        "Les campagnes devraient être lancées dès le mois de mai, renforcées "
+        "durant les mois de juillet et août, puis maintenues en septembre, "
+        "en privilégiant les vélos électriques, qui représentent une part "
+        "croissante des trajets occasionnels. Cette stratégie permettrait "
+        "de maximiser les opportunités de conversion en abonnements."
     )
 
     st.success(
