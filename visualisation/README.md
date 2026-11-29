@@ -1,10 +1,12 @@
 # Documentation des KPI — Tableau de bord Divvy
 
+Ce document présente les quatre indicateurs clés de performance (KPI) utilisés dans le tableau de bord Divvy. Pour chacun d'eux, sont détaillés sa définition, son mode de calcul, son résultat et son intérêt pour le persona du projet.
+
 ## KPI 1 — Part des trajets occasionnels
 
 **Définition :**
 
-Proportion des trajets réalisés par les utilisateurs occasionnels (`casual`) par rapport à l'ensemble des trajets effectués sur la période étudiée.
+Proportion des trajets réalisés par les utilisateurs occasionnels (`casual`) par rapport à l'ensemble des trajets effectués sur la période étudiée (2024-2025).
 
 **Calcul :**
 
@@ -39,7 +41,7 @@ Somme de la colonne `total_trips` pour les lignes correspondant aux utilisateurs
 
 **Intérêt pour le persona :**
 
-Cet indicateur permet de mesurer le volume d'activité généré par les utilisateurs occasionnels. Il aide le persona à évaluer l'ampleur du public susceptible d'être ciblé par les campagnes de conversion et à dimensionner les actions marketing en fonction du volume d'utilisation observé.
+Cet indicateur permet de mesurer le volume d'activité généré par les utilisateurs occasionnels. Il aide le persona à évaluer le nombre d'utilisateurs susceptible d'être ciblé par les campagnes de conversion.
 
 ---
 
@@ -65,7 +67,7 @@ Moyenne pondérée des durées moyennes mensuelles par le nombre de trajets :
 
 **Intérêt pour le persona :**
 
-Cet indicateur permet de mieux comprendre les habitudes d'utilisation des utilisateurs occasionnels. Il peut aider le persona à adapter les messages des campagnes marketing en fonction de la durée moyenne de leurs déplacements et à identifier des offres susceptibles de correspondre à leurs usages.
+Cet indicateur permet de mieux comprendre les habitudes d'utilisation des utilisateurs occasionnels. Il peut aider le persona à adapter les campagnes marketing en fonction de la durée moyenne de leurs déplacements et à identifier des offres susceptibles de correspondre à leurs usages.
 
 ---
 
@@ -90,6 +92,8 @@ Pour chaque type de véhicule :
 - Vélo classique : 39,7 % (1 647 524 trajets).
 - Vélo électrique : 58,3 % (2 418 046 trajets).
 - Trottinette électrique : 2,1 % (85 215 trajets).
+
+Les pourcentages sont arrondis à une décimale. Leur somme peut donc légèrement différer de 100 %.
 
 **Source :** `gold_monthly_overview` (PostgreSQL).
 

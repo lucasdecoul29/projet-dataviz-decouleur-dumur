@@ -27,7 +27,7 @@ Les catégories d'utilisateurs et les types de véhicules sont représentés par
 
 ## 3. Construction du graphe RDF
 
-Le graphe RDF est construit à partir des tables Gold stockées dans le Data Lake.
+La construction du graphe RDF est réalisée dans le notebook preparation-donnees-bronze-silver-gold.ipynb, à partir des tables Gold stockées dans le Data Lake.
 
 Trois ensembles d'informations sont intégrés :
 
@@ -41,7 +41,7 @@ Le graphe généré est enregistré dans `graphe-divvy.ttl`.
 
 ## 4. Requêtes SPARQL
 
-Trois requêtes ont été développées pour répondre aux besoins de la persona.
+Trois requêtes ont été développées pour répondre aux besoins de la persona. Elles sont enregistrées individuellement dans le dossier requetes/.
 
 ### Requête 1 — Stations générant le plus de trajets occasionnels
 
@@ -71,18 +71,15 @@ Elle permet d'étudier les différences d'utilisation entre vélos classiques, v
 
 Les résultats obtenus mettent en évidence plusieurs tendances :
 
-- La station Streeter Dr & Grand Ave arrive en première position en volume de trajets occasionnels, avec 59 513 trajets sur la période étudiée.
-- Le samedi entre 10 h et 15 h concentre une forte activité des utilisateurs occasionnels. Le pic observé est atteint le samedi à 14 h, avec 58 566 trajets.
+- La station **Streeter Dr & Grand Ave** arrive en première position avec 74 745 trajets occasionnels, sur un total de 96 082 trajets, soit une part de 77,79 %.
+- La station **DuSable Lake Shore Dr & Monroe St** arrive en deuxième position avec 65 432 trajets occasionnels, représentant 78,27 % de ses 83 598 trajets.
+- Le samedi entre 11 h et 17 h concentre une forte activité des utilisateurs occasionnels. Le pic est atteint le samedi à 15 h, avec 58 566 trajets, suivi du samedi à 14 h avec 58 517 trajets. Le dimanche après-midi et le vendredi à 17 h présentent également une activité importante.
 - Les vélos électriques représentent le type de véhicule ayant le plus grand volume de trajets, aussi bien chez les utilisateurs occasionnels que chez les abonnés.
-
-Ces résultats peuvent orienter le ciblage géographique et temporel des campagnes marketing.
 
 ## 6. Limites et précautions d'interprétation
 
 La part des trajets occasionnels correspond à la proportion de trajets réalisés par cette catégorie d'utilisateurs. Elle ne représente pas un taux de conversion en abonnement.
 
 Les données disponibles ne permettent pas de savoir si un utilisateur occasionnel a souscrit un abonnement à la suite d'une campagne.
-
-Les résultats décrivent donc des comportements d'utilisation et des zones de concentration, mais ne démontrent pas directement l'efficacité d'une campagne marketing.
 
 Enfin, les analyses temporelles et par station portent sur les années 2024 et 2025.
