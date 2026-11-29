@@ -39,6 +39,7 @@ Les données historiques sont publiquement mises à disposition par Divvy sous f
 Sources :
 - [Divvy – System Data](https://divvybikes.com/system-data)
 - [Divvy Trip Data – Archive des fichiers](https://divvy-tripdata.s3.amazonaws.com/index.html)
+- [Divvy – Informations sur le service](https://divvybikes.com/)
 
 ### 2.2 Période et volume
 
@@ -298,7 +299,7 @@ Il propose notamment :
 - La comparaison des principales stations entre 2024 et 2025.
 - Des filtres interactifs permettant de sélectionner les années étudiées.
 
-Pour plus d'informations sur l'application, consulter son README dédié dans le dossier `visualisation/README.md`.
+Pour plus d'informations sur les KPI, consulter son README dédié dans le dossier `visualisation/README.md`.
 
 ## 9. Arrêt des services
 
@@ -317,7 +318,7 @@ Cette commande conserve les volumes Docker contenant les données de RustFS, Pos
 ```text
 projet-dataviz-decouleur-dumur/
 │
-├── common/
+├── commun/
 │   └── spark_utils.py
 │
 ├── data/
@@ -330,7 +331,10 @@ projet-dataviz-decouleur-dumur/
 │   ├── README.md
 │   ├── ontologie-divvy.ttl
 │   ├── graphe-divvy.ttl
-│   └── requêtes SPARQL
+│   └── requetes/
+│       ├── 01_stations_occasionels.rq
+│       ├── 02_periodes_prioritaires.rq
+│       └── 03_repartition_vehicules.rq
 │
 ├── visualisation/
 │   ├── README.md
@@ -348,8 +352,8 @@ projet-dataviz-decouleur-dumur/
 
 Le dossier `data/raw/` est créé automatiquement lors du téléchargement des données. Il n'est pas versionné dans Git.
 
-## 11. Sources
+## 11. Repartition du travail
 
-- [Divvy – System Data](https://divvybikes.com/system-data)
-- [Divvy Historical Trip Data](https://divvy-tripdata.s3.amazonaws.com/index.html)
-- [Divvy – Informations sur le service](https://divvybikes.com/)
+Le projet a été réalisé en binôme. Nous avons globalement travaillé ensemble sur l'ensemble des questions et avons tous les deux participés aux différentes étapes du projet, de la préparation des données à la réalisation du tableau de bord.
+
+Mon binôme ayant rencontré des problèmes techniques liés à Docker, j'ai pris en charge les opérations Git (commits et push) sur le dépôt GitHub.
